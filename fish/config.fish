@@ -63,6 +63,7 @@ alias kseal=kubeseal
 alias d=docker
 alias p=podman
 alias cd=z
+alias faas=faas-cli
 
 function kcd
     kubectl config set-context (kubectl config current-context) --namespace $argv
@@ -114,3 +115,7 @@ xrdb -merge ~/.Xresources
 
 # Set binding for deleting
 bind alt-backspace backward-kill-path-component
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/merzouka/.local/bin" $PATH
