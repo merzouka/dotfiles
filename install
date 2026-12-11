@@ -254,6 +254,22 @@ install_additional_software() {
             log_success "Ghostty already installed"
         fi
     fi
+    # Install Zed editor (official install script)
+    if prompt_user "Install Zed editor (official install script)"; then
+        log_info "Installing Zed..."
+        if ! command_exists zed && [[ ! -x "$HOME/.local/bin/zed" ]]; then
+            curl -f https://zed.dev/install.sh | sh || handle_error "Failed to install Zed"
+            log_success "Zed installed to ~/.local (make sure $BINDIR is in your PATH)"
+        else
+            log_success "Zed already installed"
+        fi
+
+        # Warn about a leftover Flatpak copy from the previous setup
+        if command_exists flatpak && flatpak info --system dev.zed.Zed &>/dev/null; then
+            log_warning "Flatpak Zed (dev.zed.Zed) is still installed. Remove it with: sudo flatpak uninstall --system dev.zed.Zed"
+        fi
+    fi
+
     # Install Tmux Package Manager
     if prompt_user "Install Tmux Package Manager"; then
         log_info "Installing TPM..."
@@ -388,7 +404,7 @@ install_go() {
 
 # Install Flatpak applications
 install_flatpak_apps() {
-    if prompt_user "Install Flatpak applications (Motrix, OBS Studio, Floorp, Chrome, Discord, Zed)"; then
+    if prompt_user "Install Flatpak applications (Motrix, OBS Studio, Floorp, Chrome, Discord, VSCode, Foliate, Obsidian, Bruno)"; then
         log_info "Setting up Flatpak..."
 
         # Ensure Flatpak is installed
@@ -416,7 +432,6 @@ install_flatpak_apps() {
             "one.ablaze.floorp"       # Floorp Browser
             "com.google.Chrome"       # Chrome Browser
             "com.discordapp.Discord"  # Discord
-            "dev.zed.Zed"             # Zed Editor
             "com.visualstudio.code" # Visual Studio Code
             "com.github.johnfactotum.Foliate" # Foliate book reader
             "md.obsidian.Obsidian" # Obsidian notes taking
