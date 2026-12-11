@@ -63,7 +63,7 @@ alias kseal=kubeseal
 alias d=docker
 alias p=podman
 alias cd=z
-alias faas=faas-cli
+alias fa=faas-cli
 
 function kcd
     kubectl config set-context (kubectl config current-context) --namespace $argv
