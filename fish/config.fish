@@ -64,6 +64,7 @@ alias d=docker
 alias p=podman
 alias cd=z
 alias fa=faas-cli
+alias mk=minikube
 
 function kcd
     kubectl config set-context (kubectl config current-context) --namespace $argv
