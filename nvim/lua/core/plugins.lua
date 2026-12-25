@@ -6,7 +6,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     if vim.v.shell_error ~= 0 then
         vim.api.nvim_echo({
             { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-            { out, "WarningMsg" },
+            { out,                            "WarningMsg" },
             { "\nPress any key to exit..." },
         }, true, {})
         vim.fn.getchar()
@@ -19,7 +19,7 @@ require('lazy').setup({
     -- Git
     {
         'tpope/vim-fugitive',
-        config = function ()
+        config = function()
             vim.keymap.set('n', '<leader>gs', ':Git<CR>', { desc = "[G]it [S]tatus" })
             vim.keymap.set('n', '<leader>do', ':Git difftool<CR>', { desc = "[D]ifftool [O]pen" })
         end,
@@ -29,7 +29,7 @@ require('lazy').setup({
     {
         'folke/neoconf.nvim',
         cmd = 'Neoconf',
-        init = function ()
+        init = function()
             require("neoconf").setup()
         end,
         opts = {
@@ -62,15 +62,15 @@ require('lazy').setup({
                 -- LSP servers
                 "lua_ls", "bashls", "pyright", "ts_ls", "gopls", "yamlls", "rust_analyzer",
                 -- Formatters
-                "stylua",        -- Lua
-                "gofmt",         -- Go
-                "rustfmt",       -- Rust
-                "clang-format",  -- C
-                "black",         -- Python
-                "sqlfluff",      -- SQL
-                "prettier",      -- HTML, JS, TS, JSX, TSX
-                "shfmt",         -- Bash/sh
-                "dockerfmt",     -- Dockerfile
+                "stylua",       -- Lua
+                "gofmt",        -- Go
+                "rustfmt",      -- Rust
+                "clang-format", -- C
+                "black",        -- Python
+                "sqlfluff",     -- SQL
+                "prettier",     -- HTML, JS, TS, JSX, TSX
+                "shfmt",        -- Bash/sh
+                "dockerfmt",    -- Dockerfile
             },
         },
     },
@@ -148,7 +148,7 @@ require('lazy').setup({
             {
                 'nvim-telescope/telescope-fzf-native.nvim',
                 build = 'make',
-                cond = function ()
+                cond = function()
                     return vim.fn.executable 'make' == 1
                 end,
             },
@@ -268,12 +268,12 @@ require('lazy').setup({
         "selimacerbas/markdown-preview.nvim",
         dependencies = { "selimacerbas/live-server.nvim" },
         config = function()
-            require("markdown_preview").setup({
+            require("mdkite").setup({
                 -- all optional; sane defaults shown
-                instance_mode = "takeover",  -- "takeover" (one tab) or "multi" (tab per instance)
-                port = 0,                    -- 0 = auto (8421 for takeover, OS-assigned for multi)
+                instance_mode = "takeover", -- "takeover" (one tab) or "multi" (tab per instance)
+                port = 0,                   -- 0 = auto (8421 for takeover, OS-assigned for multi)
                 open_browser = true,
-                default_theme = "dark",      -- "dark" or "light"; initial preview theme
+                default_theme = "dark",     -- "dark" or "light"; initial preview theme
                 debounce_ms = 300,
             })
         end,
